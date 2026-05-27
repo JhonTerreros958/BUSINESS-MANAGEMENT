@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Dashboard Demo Profesional</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- CSS propio -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<!-- ======================================================
+HEADER
+====================================================== -->
+<header class="container mt-3">
+
+  <div class="header-beige">
+
+    <!-- LOGO -->
+    <img src="img/buisness.png" class="logo-img2" alt="logo">
+
+    <!-- TÍTULO -->
+    <h1 class="site-title">
+      DASHBOARD ANALYTICS
+    </h1>
+
+  </div>
+
+</header>
+
+<!-- ======================================================
+MAIN DASHBOARD
+====================================================== -->
+<main class="container py-4 flex-grow-1">
+
+  <!-- BOTÓN ATRÁS -->
+  <a href="home.html" class="btn btn-outline-secondary mb-3">
+    ← Volver
+  </a>
+
+  <h2 class="text-center mb-4">Panel de Análisis Empresarial</h2>
+
+  <!-- ======================================================
+  KPIs (CARDS)
+  ====================================================== -->
+  <div class="row g-3 text-center">
+
+    <div class="col-12 col-md-3">
+      <div class="card shadow p-3">
+        <h6>Usuarios</h6>
+        <h3 id="kpiUsuarios">--</h3>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <div class="card shadow p-3">
+        <h6>Ventas Totales</h6>
+        <h3 id="kpiVentas">--</h3>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <div class="card shadow p-3">
+        <h6>Crecimiento</h6>
+        <h3 id="kpiCrecimiento">--</h3>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-3">
+      <div class="card shadow p-3">
+        <h6>Predicción</h6>
+        <h3 id="kpiPrediccion">--</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+  GRÁFICOS
+  ====================================================== -->
+  <div class="row g-3 mt-3">
+
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <canvas id="graficoVentas"></canvas>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <canvas id="graficoRoles"></canvas>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card p-3">
+        <canvas id="graficoPrediccion"></canvas>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card p-3">
+        <canvas id="graficoCrecimiento"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ======================================================
+FOOTER
+====================================================== -->
+<footer class="site-footer mt-auto">
+  © Business Management
+</footer>
+
+<!-- ======================================================
+SCRIPT DASHBOARD
+====================================================== -->
+<script>
+
+const API = "http://localhost:8000";
+
+/* ======================================================
+   DATOS MOCK (SIEMPRE FUNCIONAN - PARA EXPOSICIÓN)
+====================================================== */
+const demoVentas = {
+  labels: ["Ene","Feb","Mar","Abr","May"],
+  values: [1200, 1900, 3000, 2500, 4000]
+};
+
+const demoRoles = {
+  labels: ["Admin","Gerente","Asistente"],
+  values: [2, 3, 5]
+};
+
+const demoCrecimiento = {
+  labels: ["Feb","Mar","Abr","May"],
+  values: [58, 57, -17, 60]
+};
+
+const demoPrediccion = {
+  labels: ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago"],
+  reales: [1200,1900,3000,2500,4000],
+  prediccion: [1200,1900,3000,2500,4000,4200,4500,4800]
+};
+
+/* ======================================================
+   KPI SIMULADOS
+====================================================== */
+function cargarKPIs(){
+
+  // Simulación realista para exposición
+  document.getElementById("kpiUsuarios").innerText = 10;
+  document.getElementById("kpiVentas").innerText = "$14,600";
+  document.getElementById("kpiCrecimiento").innerText = "32%";
+  document.getElementById("kpiPrediccion").innerText = "$18,200";
+}
+
+/* ======================================================
+   GRÁFICO VENTAS
+====================================================== */
+function cargarVentas(){
+
+  new Chart(document.getElementById("graficoVentas"), {
+    type: "bar",
+    data: {
+      labels: demoVentas.labels,
+      datasets: [{
+        label: "Ventas",
+        data: demoVentas.values,
+        backgroundColor: "#0d6efd"
+      }]
+    }
+  });
+}
+
+/* ======================================================
+   GRÁFICO ROLES
+====================================================== */
+function cargarRoles(){
+
+  new Chart(document.getElementById("graficoRoles"), {
+    type: "pie",
+    data: {
+      labels: demoRoles.labels,
+      datasets: [{
+        data: demoRoles.values,
+        backgroundColor: ["#0d6efd","#198754","#ffc107"]
+      }]
+    }
+  });
+}
+
+/* ======================================================
+   PREDICCIÓN
+====================================================== */
+function cargarPrediccion(){
+
+  new Chart(document.getElementById("graficoPrediccion"), {
+    type: "line",
+    data: {
+      labels: demoPrediccion.labels,
+      datasets: [
+        {
+          label: "Real",
+          data: demoPrediccion.reales,
+          borderColor: "#0d6efd",
+          fill: false
+        },
+        {
+          label: "Predicción",
+          data: demoPrediccion.prediccion,
+          borderColor: "#dc3545",
+          borderDash: [5,5],
+          fill: false
+        }
+      ]
+    }
+  });
+}
+
+/* ======================================================
+   CRECIMIENTO
+====================================================== */
+function cargarCrecimiento(){
+
+  new Chart(document.getElementById("graficoCrecimiento"), {
+    type: "line",
+    data: {
+      labels: demoCrecimiento.labels,
+      datasets: [{
+        label: "Crecimiento %",
+        data: demoCrecimiento.values,
+        borderColor: "#198754",
+        fill: false
+      }]
+    }
+  });
+}
+
+/* ======================================================
+   INIT DASHBOARD
+====================================================== */
+cargarKPIs();
+cargarVentas();
+cargarRoles();
+cargarPrediccion();
+cargarCrecimiento();
+
+</script>
+
+</body>
+</html>

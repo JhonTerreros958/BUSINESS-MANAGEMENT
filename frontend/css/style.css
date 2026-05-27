@@ -1,0 +1,84 @@
+/* ======================================================
+   ESTILOS RESPONSIVE GLOBALES
+====================================================== */
+
+/* Base del sistema */
+body {
+  font-family: "Segoe UI", Roboto, Arial;
+}
+
+/* =========================
+   HEADER RESPONSIVE
+========================= */
+.header-beige {
+  background: #f4f2da;
+  border-radius: 8px;
+
+  /* FLEX RESPONSIVE */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  
+  gap: 15px;
+  padding: 20px;
+}
+
+/* =========================
+   LOGO RESPONSIVE
+========================= */
+.logo-img2 {
+  width: 100%;
+  max-width: 80px;   /*  límite en escritorio */
+  height: auto;      /*  mantiene proporción */
+  object-fit: cover;
+
+  border-radius: 50%;
+  padding: 5px;
+  background: white;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   TÍTULO RESPONSIVE
+========================= */
+.site-title {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+  background: #f4f4f4;
+  border-top: 2px solid #ddd;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+========================= */
+@media (max-width: 768px) {
+
+  .site-title {
+    font-size: 1.2rem;
+  }
+
+  .logo-img2 {
+    width: 60px;
+    height: 60px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .site-title {
+    font-size: 1rem;
+  }
+
+}
